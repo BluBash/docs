@@ -18,8 +18,9 @@
   "contextual": {
     "options": [
       "copy",
-      "view",
-      "assistant"
+      "assistant",
+      "claude",
+      "chatgpt"
     ]
   },
   "navbar": {
@@ -43,177 +44,6 @@
   },
   "navigation": {
     "languages": [
-      {
-        "language": "en",
-        "tabs": [
-          {
-            "tab": "Documentation",
-            "groups": [
-              {
-                "group": "Get Started",
-                "icon": "rocket",
-                "pages": [
-                  "introduction",
-                  "key-concepts",
-                  "implementation-guide",
-                  "faq"
-                ]
-              },
-              {
-                "group": "AI Agents",
-                "icon": "bot",
-                "pages": [
-                  "ai-agents/what-are-ai-agents",
-                  "ai-agents/hybrid-service",
-                  "ai-agents/create-ai-agent",
-                  "ai-agents/train-ai-agent",
-                  "ai-agents/configure-agent-settings",
-                  "ai-agents/configure-skills",
-                  "ai-agents/test-ai-agent",
-                  "ai-agents/handoff-to-ai",
-                  "ai-agents/activate-deactivate-agent"
-                ]
-              },
-              {
-                "group": "Conversations",
-                "icon": "message-circle",
-                "pages": [
-                  "conversations/start-new-attendance",
-                  "conversations/transfer-attendance",
-                  "conversations/close-attendance",
-                  "conversations/internal-notes",
-                  "conversations/send-templates",
-                  "conversations/use-quick-messages",
-                  "conversations/tags-purpose-usage"
-                ]
-              },
-              {
-                "group": "Pipelines",
-                "icon": "kanban",
-                "pages": [
-                  "pipelines/overview",
-                  "pipelines/create-pipeline",
-                  "pipelines/deals",
-                  "pipelines/won-lost-reasons",
-                  "pipelines/derive-deals"
-                ]
-              },
-              {
-                "group": "Tasks",
-                "icon": "list-checks",
-                "pages": [
-                  "tasks/overview"
-                ]
-              },
-              {
-                "group": "Contacts",
-                "icon": "users",
-                "pages": [
-                  "contacts/add-new-contact",
-                  "contacts/edit-contact",
-                  "contacts/delete-contact",
-                  "contacts/search-filter-contacts",
-                  "contacts/manage-contact-tags",
-                  "contacts/use-custom-fields",
-                  "contacts/view-activity-timeline",
-                  "contacts/start-conversation-from-contact"
-                ]
-              },
-              {
-                "group": "Reports & Insights",
-                "icon": "chart-column",
-                "pages": [
-                  "reports/overview",
-                  "reports/conversations-report",
-                  "reports/ai-audit",
-                  "reports/performance-quality"
-                ]
-              },
-              {
-                "group": "Campaigns",
-                "icon": "megaphone",
-                "pages": [
-                  "campaigns/campaigns-introduction",
-                  "campaigns/create-campaign",
-                  "campaigns/manage-campaigns"
-                ]
-              },
-              {
-                "group": "Channels",
-                "icon": "wifi",
-                "pages": [
-                  "channels/create-channel",
-                  "channels/single-or-multiple-numbers",
-                  "channels/configure-whatsapp-lite",
-                  "channels/configure-whatsapp-official",
-                  "channels/configure-instagram",
-                  "channels/configure-webchat",
-                  "channels/edit-channel",
-                  "channels/activate-deactivate-channel",
-                  "channels/delete-channel",
-                  "channels/search-filter-channels"
-                ]
-              },
-              {
-                "group": "Templates",
-                "icon": "file-text",
-                "pages": [
-                  "templates/what-are-templates-quick-replies",
-                  "templates/create-template",
-                  "templates/create-quick-reply",
-                  "templates/use-variables",
-                  "templates/send-templates-quick-replies",
-                  "templates/edit-delete"
-                ]
-              },
-              {
-                "group": "Team & Settings",
-                "icon": "settings",
-                "pages": [
-                  "members/members-introduction",
-                  "members/roles-permissions",
-                  "members/add-member",
-                  "members/edit-member-permissions",
-                  "members/remove-member",
-                  "members/search-filter-members",
-                  "account-settings/create-configure-teams",
-                  "account-settings/create-tags",
-                  "account-settings/add-users"
-                ]
-              }
-            ]
-          },
-          {
-            "tab": "API Reference",
-            "groups": [
-              {
-                "group": "Overview",
-                "icon": "book-open",
-                "pages": [
-                  "developers/introduction"
-                ]
-              },
-              {
-                "group": "Endpoints",
-                "icon": "code",
-                "pages": [
-                  "developers/api/channels",
-                  "developers/api/campaigns"
-                ]
-              }
-            ]
-          }
-        ],
-        "default": false,
-        "navbar": {
-          "links": [],
-          "primary": {
-            "type": "button",
-            "label": "Open the app",
-            "href": "https://app.blubash.io"
-          }
-        }
-      },
       {
         "language": "pt-BR",
         "tabs": [
@@ -384,6 +214,169 @@
             "href": "https://app.blubash.io"
           }
         }
+      },
+      {
+        "language": "en",
+        "default": false,
+        "tabs": [
+          {
+            "tab": "Documentation",
+            "groups": [
+              {
+                "group": "Get Started",
+                "icon": "rocket",
+                "pages": [
+                  "introduction",
+                  "key-concepts",
+                  "implementation-guide",
+                  "faq"
+                ]
+              },
+              {
+                "group": "AI Agents",
+                "icon": "bot",
+                "pages": [
+                  "ai-agents/what-are-ai-agents",
+                  "ai-agents/hybrid-service",
+                  "ai-agents/create-ai-agent",
+                  "ai-agents/train-ai-agent",
+                  "ai-agents/configure-agent-settings",
+                  "ai-agents/configure-skills",
+                  "ai-agents/test-ai-agent",
+                  "ai-agents/handoff-to-ai",
+                  "ai-agents/activate-deactivate-agent"
+                ]
+              },
+              {
+                "group": "Conversations",
+                "icon": "message-circle",
+                "pages": [
+                  "conversations/start-new-attendance",
+                  "conversations/transfer-attendance",
+                  "conversations/close-attendance",
+                  "conversations/internal-notes",
+                  "conversations/send-templates",
+                  "conversations/use-quick-messages",
+                  "conversations/tags-purpose-usage"
+                ]
+              },
+              {
+                "group": "Pipelines",
+                "icon": "kanban",
+                "pages": [
+                  "pipelines/overview",
+                  "pipelines/create-pipeline",
+                  "pipelines/deals",
+                  "pipelines/won-lost-reasons",
+                  "pipelines/derive-deals"
+                ]
+              },
+              {
+                "group": "Tasks",
+                "icon": "list-checks",
+                "pages": [
+                  "tasks/overview"
+                ]
+              },
+              {
+                "group": "Contacts",
+                "icon": "users",
+                "pages": [
+                  "contacts/add-new-contact",
+                  "contacts/edit-contact",
+                  "contacts/delete-contact",
+                  "contacts/search-filter-contacts",
+                  "contacts/manage-contact-tags",
+                  "contacts/use-custom-fields",
+                  "contacts/view-activity-timeline",
+                  "contacts/start-conversation-from-contact"
+                ]
+              },
+              {
+                "group": "Reports & Insights",
+                "icon": "chart-column",
+                "pages": [
+                  "reports/overview",
+                  "reports/conversations-report",
+                  "reports/ai-audit",
+                  "reports/performance-quality"
+                ]
+              },
+              {
+                "group": "Campaigns",
+                "icon": "megaphone",
+                "pages": [
+                  "campaigns/campaigns-introduction",
+                  "campaigns/create-campaign",
+                  "campaigns/manage-campaigns"
+                ]
+              },
+              {
+                "group": "Channels",
+                "icon": "wifi",
+                "pages": [
+                  "channels/create-channel",
+                  "channels/single-or-multiple-numbers",
+                  "channels/configure-whatsapp-lite",
+                  "channels/configure-whatsapp-official",
+                  "channels/configure-instagram",
+                  "channels/configure-webchat",
+                  "channels/edit-channel",
+                  "channels/activate-deactivate-channel",
+                  "channels/delete-channel",
+                  "channels/search-filter-channels"
+                ]
+              },
+              {
+                "group": "Templates",
+                "icon": "file-text",
+                "pages": [
+                  "templates/what-are-templates-quick-replies",
+                  "templates/create-template",
+                  "templates/create-quick-reply",
+                  "templates/use-variables",
+                  "templates/send-templates-quick-replies",
+                  "templates/edit-delete"
+                ]
+              },
+              {
+                "group": "Team & Settings",
+                "icon": "settings",
+                "pages": [
+                  "members/members-introduction",
+                  "members/roles-permissions",
+                  "members/add-member",
+                  "members/edit-member-permissions",
+                  "members/remove-member",
+                  "members/search-filter-members",
+                  "account-settings/create-configure-teams",
+                  "account-settings/create-tags",
+                  "account-settings/add-users"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "API Reference",
+            "groups": [
+              {
+                "group": "Overview",
+                "icon": "book-open",
+                "pages": [
+                  "developers/introduction"
+                ]
+              },
+              {
+                "group": "Endpoints",
+                "icon": "code",
+                "pages": [
+                  "developers/api/channels",
+                  "developers/api/campaigns"
+                ]
+              }
+            ]
+          }
+        ]
       }
     ]
   },
@@ -410,5 +403,16 @@
   },
   "fonts": {
     "family": "Inter"
+  },
+  "seo": {
+    "organization": {
+      "name": "BluBash",
+      "legalName": "BluBash",
+      "url": "https://blubash.io",
+      "logo": "https://blubash.io/brand/blubash-logo-principal.svg",
+      "sameAs": [
+        "https://instagram.com/blubash.io"
+      ]
+    }
   }
 }
