@@ -39,14 +39,14 @@ Content-Type: application/json
 
 ### Criar uma API Key
 
-Administradores do workspace criam e gerenciam as chaves em **Configurações > Desenvolvedores > Chaves de API**.
+Administradores do workspace criam e gerenciam as chaves em **Configurações > Integrações > Chaves API**. As **Configurações** abrem pela engrenagem ao lado do nome do workspace, no topo da barra lateral, e só aparecem para administradores.
 
 <Steps>
   <Step title="Abra a tela de chaves">
-    Em **Configurações**, na seção **Desenvolvedores**, clique em **Chaves de API**.
+    Clique na engrenagem ao lado do nome do workspace e, na seção **Integrações**, clique em **Chaves API**.
   </Step>
   <Step title="Crie a chave">
-    Clique em **Criar chave** e dê um nome que identifique a integração, por exemplo `Integração com o ERP`.
+    Clique em **Criar chave API** e dê um nome que identifique a integração, por exemplo `Integração com o ERP`.
   </Step>
   <Step title="Copie a chave">
     A chave aparece uma única vez. Copie e guarde em um local seguro, como o cofre de segredos do seu servidor. A BluBash não guarda a chave em si, só um hash dela, por isso não consegue mostrá-la de novo.
@@ -57,17 +57,12 @@ Crie uma chave para cada integração. Assim você revoga uma sem afetar as outr
 
 ### Gerenciar as chaves
 
-A lista mostra o nome, os 4 últimos caracteres, quem criou, a data de criação e o uso de cada chave:
-
-| Status | Significado |
-| --- | --- |
-| **Em uso** | A chave autenticou alguma chamada nos últimos 30 dias. |
-| **Sem uso recente** | A última chamada foi há mais de 30 dias. |
-| **Nunca usada** | A chave ainda não autenticou nenhuma chamada. |
+A lista mostra, para cada chave, o nome com os 4 últimos caracteres, a data de criação, quem criou e o último uso, como "há 3 dias". Uma chave que ainda não autenticou nenhuma chamada aparece como **Nunca usada**.
 
 - **Renomear:** muda só o nome; a chave continua a mesma.
-- **Revogar:** a chave para de funcionar na hora e as chamadas com ela recebem `401`. A ação não pode ser desfeita.
+- **Revogar:** a chave para de funcionar na hora e as chamadas com ela recebem `401`. A ação não pode ser desfeita. Se a chave foi usada nos últimos 30 dias, a tela avisa antes de revogar.
 - **Perdeu a chave:** revogue e crie outra, depois atualize a integração.
+- **Workspace excluído:** todas as chaves do workspace param de funcionar.
 
 <Note>
   Chaves entregues pelo suporte antes desta tela continuam funcionando. A chave padrão do workspace não aparece na lista. Para passar a gerenciar a integração pelo painel, crie uma chave nova e troque a chave na sua integração.
@@ -118,8 +113,8 @@ X-Idempotency-Key: 7f9c2b1e-5d3a-4c8e-9a1b-2e6f0d4c8a10
 | --- | --- | --- |
 | `200` | Sucesso | Processe a resposta. |
 | `400` | Dados inválidos na requisição | Leia a mensagem de erro e corrija o payload. Não repita sem corrigir. |
-| `401` | API Key ausente, inválida ou revogada | Confira o cabeçalho `X-API-Key` e se a chave aparece em **Configurações > Desenvolvedores > Chaves de API**. |
-| `403` | Assinatura inativa (`SUBSCRIPTION_INACTIVE`) ou recurso não disponível no plano | Regularize a assinatura em **Faturamento e Uso** ou fale com o comercial da BluBash. Não repita a chamada antes disso. |
+| `401` | API Key ausente, inválida ou revogada | Confira o cabeçalho `X-API-Key` e se a chave aparece em **Configurações > Integrações > Chaves API**. |
+| `403` | Assinatura inativa (`SUBSCRIPTION_INACTIVE`) ou recurso não disponível no plano | Regularize a assinatura em **Faturamento & Uso** ou fale com o comercial da BluBash. Não repita a chamada antes disso. |
 | `404` | Recurso não encontrado | Confira o `channelId` ou o `campaignId`. |
 | `500` | Erro interno | Tente de novo com backoff exponencial e a mesma chave de idempotência. |
 

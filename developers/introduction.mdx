@@ -39,14 +39,14 @@ Content-Type: application/json
 
 ### Create an API Key
 
-Workspace admins create and manage keys in **Settings > Developers > API keys**.
+Workspace admins create and manage keys in **Settings > Integrations > API keys**. **Settings** opens from the gear next to the workspace name, at the top of the sidebar, and only admins see it.
 
 <Steps>
   <Step title="Open the keys screen">
-    In **Settings**, under **Developers**, click **API keys**.
+    Click the gear next to the workspace name and, under **Integrations**, click **API keys**.
   </Step>
   <Step title="Create the key">
-    Click **Create key** and give it a name that identifies the integration, for example `ERP integration`.
+    Click **Create API key** and give it a name that identifies the integration, for example `ERP integration`.
   </Step>
   <Step title="Copy the key">
     The key is shown only once. Copy it and store it somewhere safe, such as your server's secrets vault. BluBash does not store the key itself, only a hash of it, so it cannot show the key again.
@@ -57,17 +57,12 @@ Create one key per integration, so you can revoke one without affecting the othe
 
 ### Manage keys
 
-The list shows each key's name, last 4 characters, who created it, creation date, and usage:
-
-| Status | Meaning |
-| --- | --- |
-| **In use** | The key authenticated a call in the last 30 days. |
-| **No recent use** | The last call was more than 30 days ago. |
-| **Never used** | The key has not authenticated any call yet. |
+For each key, the list shows its name with the last 4 characters, the creation date, who created it, and when it was last used, such as "3 days ago". A key that has not authenticated any call yet shows as **Never used**.
 
 - **Rename:** changes only the name; the key stays the same.
-- **Revoke:** the key stops working right away and calls with it get `401`. This cannot be undone.
+- **Revoke:** the key stops working right away and calls with it get `401`. This cannot be undone. If the key was used in the last 30 days, the screen warns you before revoking.
 - **Lost the key:** revoke it, create another, then update the integration.
+- **Workspace deleted:** all of the workspace's keys stop working.
 
 <Note>
   Keys that support delivered before this screen existed keep working. The workspace default key is not listed. To manage the integration from the panel, create a new key and swap it into your integration.
@@ -118,7 +113,7 @@ X-Idempotency-Key: 7f9c2b1e-5d3a-4c8e-9a1b-2e6f0d4c8a10
 | --- | --- | --- |
 | `200` | Success | Process the response. |
 | `400` | Invalid request data | Read the error message and fix the payload. Do not retry without fixing it. |
-| `401` | Missing, invalid, or revoked API Key | Check the `X-API-Key` header and whether the key is listed in **Settings > Developers > API keys**. |
+| `401` | Missing, invalid, or revoked API Key | Check the `X-API-Key` header and whether the key is listed in **Settings > Integrations > API keys**. |
 | `403` | Inactive subscription (`SUBSCRIPTION_INACTIVE`) or feature not available on your plan | Settle the subscription in **Billing & Usage** or contact BluBash sales. Do not retry before that. |
 | `404` | Resource not found | Check the `channelId` or `campaignId`. |
 | `500` | Internal error | Retry with exponential backoff and the same idempotency key. |

@@ -428,7 +428,8 @@ curl -X GET "https://api.blubash.io/api/v1/campaigns/{campaignId}/messages?limit
 | `400` | `Cannot add contacts while the campaign is paused. Resume the campaign first.` | The campaign is `PAUSED` |
 | `400` | `Contact found by email already has a different identifier for this campaign channel` | The email belongs to a contact with another identifier on the channel |
 | `400` | `Contact does not have a valid channel identifier for this campaign channel` | The contact has no valid identifier on the campaign channel |
-| `401` | - | Missing or invalid API Key |
+| `401` | - | Missing, invalid, or revoked API Key |
+| `403` | `SUBSCRIPTION_INACTIVE` (`code` field) | Inactive workspace subscription. See [Active subscription →](/developers/introduction#active-subscription) |
 | `403` | `Campaigns feature is not available in your current plan` | Campaigns are not included in the workspace plan |
 | `404` | `Campaign not found` | The `campaignId` does not exist in the workspace |
 
