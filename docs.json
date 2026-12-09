@@ -2,13 +2,13 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "almond",
   "name": "BluBash Docs",
-  "description": "Documentation for BluBash — the AI-powered WhatsApp customer communication platform.",
+  "description": "Documentação da BluBash, o CRM conversacional com agentes de IA que atendem, qualificam e vendem no WhatsApp, Instagram e Webchat, junto com a sua equipe.",
   "colors": {
-    "primary": "#4247f3",
-    "light": "#4247f3",
-    "dark": "#4247f3"
+    "primary": "#0B5FFF",
+    "light": "#3D7EFF",
+    "dark": "#0B5FFF"
   },
-  "favicon": "https://blubash.io/lovable-uploads/2ea709f5-a765-4342-ae77-0a7872c8d61c.png",
+  "favicon": "/favicon.svg",
   "icons": {
     "library": "lucide"
   },
@@ -16,13 +16,17 @@
     "eyebrows": "breadcrumbs"
   },
   "contextual": {
-    "options": ["copy", "view", "assistant"]
+    "options": [
+      "copy",
+      "view",
+      "assistant"
+    ]
   },
   "navbar": {
     "links": [],
     "primary": {
       "type": "button",
-      "label": "Go to App",
+      "label": "Acessar o app",
       "href": "https://app.blubash.io"
     }
   },
@@ -195,7 +199,15 @@
             ]
           }
         ],
-        "default": false
+        "default": false,
+        "navbar": {
+          "links": [],
+          "primary": {
+            "type": "button",
+            "label": "Open the app",
+            "href": "https://app.blubash.io"
+          }
+        }
       },
       {
         "language": "pt-BR",
@@ -358,12 +370,26 @@
             ]
           }
         ],
-        "default": true
+        "default": true,
+        "navbar": {
+          "links": [],
+          "primary": {
+            "type": "button",
+            "label": "Acessar o app",
+            "href": "https://app.blubash.io"
+          }
+        }
       }
     ]
   },
   "appearance": {
     "default": "system"
+  },
+  "background": {
+    "color": {
+      "light": "#FFFFFF",
+      "dark": "#0B0D17"
+    }
   },
   "redirects": [
     {
@@ -374,7 +400,7 @@
   ],
   "logo": {
     "light": "/logo/blubash-logo-light.svg",
-    "dark": "/logo/blubash-logo-dark.svg",
+    "dark": "/logo/blubash-logo-white.svg",
     "href": "https://docs.blubash.io"
   }
 }
