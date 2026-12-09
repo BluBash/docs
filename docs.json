@@ -23,7 +23,12 @@
     ]
   },
   "navbar": {
-    "links": [],
+    "links": [
+      {
+        "href": "https://wa.me/5517997332626",
+        "label": "Suporte"
+      }
+    ],
     "primary": {
       "type": "button",
       "label": "Acessar o app",
@@ -402,5 +407,8 @@
     "light": "/logo/blubash-logo-light.svg",
     "dark": "/logo/blubash-logo-white.svg",
     "href": "https://docs.blubash.io"
+  },
+  "fonts": {
+    "family": "Inter"
   }
 }
