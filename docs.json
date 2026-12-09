@@ -371,5 +371,10 @@
       "destination": "/pt-BR/introduction",
       "permanent": false
     }
-  ]
+  ],
+  "logo": {
+    "light": "/logo/blubash-logo-light.svg",
+    "dark": "/logo/blubash-logo-dark.svg",
+    "href": "https://docs.blubash.io"
+  }
 }
