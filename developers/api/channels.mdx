@@ -248,7 +248,8 @@ The response structure is the same for every message type.
 |------|-------------|
 | `200` | Message processed successfully |
 | `400` | Invalid request data or channel not found |
-| `401` | Missing or invalid API Key |
+| `401` | Missing, invalid, or revoked API Key |
+| `403` | Inactive workspace subscription (`code`: `SUBSCRIPTION_INACTIVE`). See [Active subscription →](/developers/introduction#active-subscription) |
 | `404` | Channel not found |
 | `500` | Internal server error |
 

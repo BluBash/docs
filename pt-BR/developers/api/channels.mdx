@@ -248,7 +248,8 @@ A estrutura da resposta é a mesma para todos os tipos de mensagem.
 |------|-------------|
 | `200` | Mensagem processada com sucesso |
 | `400` | Dados inválidos na requisição ou canal não encontrado |
-| `401` | API Key ausente ou inválida |
+| `401` | API Key ausente, inválida ou revogada |
+| `403` | Assinatura do workspace inativa (`code`: `SUBSCRIPTION_INACTIVE`). Veja [Assinatura ativa →](/pt-BR/developers/introduction#assinatura-ativa) |
 | `404` | Canal não encontrado |
 | `500` | Erro interno do servidor |
 
