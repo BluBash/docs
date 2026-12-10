@@ -1,0 +1,395 @@
+---
+title: "Best practices guide for WhatsApp templates"
+sidebarTitle: "Meta best practices"
+description: "Meta's rules for getting WhatsApp Business API templates approved: categories, limits for each part, variables, rejection reasons, ready-to-adapt examples, quality, pricing, and a checklist."
+keywords: ["template", "whatsapp", "approval", "meta", "rejected", "category", "variables", "best practices", "checklist"]
+---
+
+This guide collects Meta's official guidelines for **WhatsApp Business API** templates: the approval rules, the limits for each part of a template, and ready-to-adapt examples. Read it before you [create a template](/templates/create-template) and share it with whoever writes your company's messages.
+
+<Info>
+  Source: Meta's official documentation for the WhatsApp Business Platform, checked in December 2026. Rules and prices change often. If anything here differs, Meta's documentation prevails.
+</Info>
+
+## How templates work
+
+On the WhatsApp Business API, the customer opens the door to free-form conversation. Each new message from the customer restarts a 24-hour window.
+
+| Situation | What you can send |
+| --- | --- |
+| **Inside the window**: the customer wrote in the last 24 hours | Free-form messages (text, image, audio, buttons), sent by your team or the AI agent, with no prior approval. |
+| **Outside the window**: more than 24 hours have passed, or your company starts the contact | Only a **template**: a message written in advance and approved by Meta. |
+
+### Three rules before you create any template
+
+<Steps>
+  <Step title="The contact must have opted in">
+    Meta requires that the person has agreed to receive messages from your company on WhatsApp, making it clear they accept this communication. A website, form, phone call, or WhatsApp itself all count. Keep the date and source of each opt-in.
+  </Step>
+  <Step title="Every template goes through approval">
+    Meta reviews each template before its first send and replies within 24 hours. If it is rejected, you can fix it and submit again, or request a new review.
+  </Step>
+  <Step title="Name and language are part of the template">
+    The name accepts only lowercase letters, numbers, and underscores, for example `order_confirmation`. BluBash converts the name for you. The language is set at creation and Meta translates nothing: a template in **English (US)** must be entirely in English, including the examples.
+  </Step>
+</Steps>
+
+<Tip>
+  Start with templates the customer expects: order confirmation, appointment reminder, due-date notice. Expected messages get fewer blocks and keep your number's quality high.
+</Tip>
+
+## Template categories
+
+WhatsApp has three official categories, which set the approval rules and the price of each message. In BluBash you see five options, and each one is sent to Meta as one of these three. Meta always has the final say.
+
+| Meta category | What it is for | Examples | In BluBash |
+| --- | --- | --- | --- |
+| **Marketing** | Promote, sell, re-engage, and build loyalty. It is still marketing even if the customer asked for it. | Promotions and coupons, launches and events, abandoned cart, birthdays and special dates, introducing the AI agent. | **Marketing** and **Sales** |
+| **Utility** | Follow up on something the customer did or asked for, with no promotional tone. | Order status, appointment reminder, due-date notice, fraud alert, survey about a specific service request. | **Utility** and **Customer Service** |
+| **Authentication** | Confirm the customer's identity with a one-time code. | Login code, account recovery. Uses Meta's ready-made template, with no links, media, or emojis. | **Authentication** |
+
+### Golden rules of categorization
+
+| Rule | What it means |
+| --- | --- |
+| **Mixed means marketing** | An order update with a coupon or offer is marketing, even if the rest of the text is utility. |
+| **Customer Service needs context** | In BluBash, this option becomes Utility. The message must continue a conversation the customer started and cite the context, such as the ticket number. |
+| **Meta reviews constantly** | Approved templates can be recategorized automatically and start being charged as marketing. |
+| **Forcing the category is penalized** | Using utility for marketing earns a warning and can block utility sends for 7 days (30 days for repeat offenses). |
+
+## Anatomy of a template
+
+A template has up to four parts. Only the body is required. Header, footer, and buttons are optional and help the customer understand and act.
+
+| Part | Required | What it is | Limit |
+| --- | --- | --- | --- |
+| **Header** | No | Short title or media: image, video, or document. | Text: up to 60 characters and 1 variable |
+| **Body** | Yes | The main message, with variables to personalize each send. | Up to 1,024 characters |
+| **Footer** | No | Plain text, good for a signature or opt-out instruction. | Up to 60 characters |
+| **Buttons** | No | Take the customer to the next action with one tap. | Up to 10 per template |
+
+**Example:**
+
+```text Order on the way wrap
+Header:  Order on the way
+Body:    Hi, Mariana! Your order #48213 left for delivery today and should arrive by 6 PM.
+Footer:  Example Store · Reply STOP to opt out of updates
+Buttons: [Track order] [Call the store]
+```
+
+### Buttons: what fits in each type
+
+| Type in BluBash | How many | Button text | Notes |
+| --- | --- | --- | --- |
+| **Quick Reply** | Up to 10 | 25 characters | E.g., Confirm, Reschedule, Talk to an agent. The customer's reply reopens the 24-hour window. |
+| **URL** | Up to 2 | 25 characters | Opens a link. |
+| **Phone** | 1 | 25 characters | Phone number with up to 20 characters. |
+
+- With more than three buttons, WhatsApp shows two and hides the rest under **See all options**.
+- Templates with four or more buttons, or that mix quick replies with another type, do not appear on WhatsApp desktop.
+- Group buttons of the same type together. See [Create a template →](/templates/create-template#buttons).
+
+## Rules for variables
+
+Variables are the fields that change on each send, such as name, order number, or date. Mistakes in them are among the most common rejection reasons.
+
+| Moment | Text |
+| --- | --- |
+| **At creation** | `Hi, {{1}}! Your order {{2}} has shipped.` with the examples `{{1}}` = Mariana and `{{2}}` = 48213 |
+| **When sent** | `Hi, Mariana! Your order 48213 has shipped.` |
+
+| Rule | Avoid | Use |
+| --- | --- | --- |
+| **1. Exact format: double braces**, no spaces | `{1}` · `{{ 1 }}` · `[1]` | `{{1}}` |
+| **2. In sequence, no gaps** | `{{1}} {{2}} {{4}}` | `{{1}} {{2}} {{3}}` |
+| **3. Never at the start or end of the text** | `{{1}}, your order shipped.` | `Hi, {{1}}! Your order shipped.` |
+| **4. No special characters** inside the braces | `{{#1}}` · `{{$amount}}` | `$ {{1}}` |
+| **5. More text than variables**, and never back-to-back variables | `Hi {{1}} {{2}} {{3}} ok` | `Hi, {{1}}! Order {{2}} arrives on {{3}}.` |
+| **6. A realistic example for each variable** | Empty example field | `{{1}}` = Mariana |
+
+<Note>
+  The value that goes into a variable also has rules: no line breaks, no tabs, and no more than four consecutive spaces. In authentication templates, the code has at most 15 characters.
+</Note>
+
+In BluBash, the **Add Variable** button already inserts the next variable in the sequence. See [Use variables →](/templates/use-variables).
+
+## Why templates get rejected
+
+The most common rejection reasons, according to Meta, and how to avoid each one.
+
+| Reason | What Meta considers | How to avoid it |
+| --- | --- | --- |
+| **Badly formatted variables** | Wrong braces, numbers out of sequence, variable at the start or end, characters such as `#`, `$`, or `%`. | Follow the six [rules for variables](#rules-for-variables) and check the **Preview** before submitting. |
+| **Wrong category** | Meta disagrees with the chosen category and rejects with the reason `INCORRECT_CATEGORY`. | If there is any offer, discount, or incentive, choose marketing. |
+| **Request for sensitive data** | Asking for a full card number, bank account number, or ID document number. | Ask for only part of the data, such as the last digits. |
+| **Threatening tone** | Threatening the customer with legal action or public exposure. | In collections, state the amount, due date, and how to pay, in a respectful tone. |
+| **Spam or scam** | Content that looks like fraud or irrelevant mass messaging. | Identify your company, be specific, and avoid exaggerated urgency. |
+| **Duplicate text** | Body and footer identical to a template that already exists in the account. | Reuse the existing template or change the text. |
+| **Sales outside the rules** | Products, prices, and fees must follow the WhatsApp Commerce Policy. | Check the policy before advertising regulated products or services. |
+
+### If your template is rejected
+
+<Steps>
+  <Step title="Read the reason">
+    In BluBash, hover over the **Rejected** status to see the **Reason**. Meta also sends the reason by email and shows it in WhatsApp Manager.
+  </Step>
+  <Step title="Fix it or appeal">
+    [Edit the template](/templates/edit-delete) or create a new one with the adjusted text. If you disagree with the decision, request a new review from Meta, with the examples filled in.
+  </Step>
+  <Step title="Wait up to 24 hours">
+    The new decision comes within 24 hours, for both resubmissions and appeals. Click **Refresh** in the template list to see the new status.
+  </Step>
+</Steps>
+
+## Utility examples
+
+Ready-to-adapt templates. Variables are replaced with each contact's data when sent.
+
+<AccordionGroup>
+  <Accordion title="order_confirmation · Utility" defaultOpen>
+    ```text wrap
+    Header:  Order confirmed
+    Body:    Hi, {{1}}! We received your order #{{2}}, totaling $ {{3}}. We will let you know here as soon as it ships.
+    Footer:  Example Store
+    Buttons: [URL] Track order
+    ```
+
+    **Why it works:**
+
+    - It responds to a customer action: the purchase.
+    - It has no offer, coupon, or incentive.
+    - Each variable is surrounded by fixed text that explains what it is.
+    - The link button goes straight to tracking.
+  </Accordion>
+
+  <Accordion title="appointment_reminder · Utility">
+    ```text wrap
+    Body:    Hi, {{1}}! This is a reminder of your appointment on {{2}} at {{3}}. Can you confirm you will attend?
+    Footer:  Example Clinic
+    Buttons: [Quick Reply] Confirm · [Quick Reply] I need to reschedule
+    ```
+
+    **Why it works:**
+
+    - It reminds the customer of something they booked.
+    - It ends with fixed text, never with a variable.
+    - Quick reply buttons make answering easy and can hand off to the AI agent.
+  </Accordion>
+
+  <Accordion title="due_date_notice · Utility">
+    ```text wrap
+    Body:    Hi, {{1}}. Your {{2}} invoice for your plan, totaling $ {{3}}, is due on {{4}}. If you have already paid, please disregard this message.
+    Buttons: [URL] View invoice
+    ```
+
+    **Why it works:**
+
+    - A payment reminder is an account alert, so it is utility.
+    - Neutral tone, with no threat or pressure.
+    - It offers no discount, upgrade, or renewal, which would turn it into marketing.
+  </Accordion>
+</AccordionGroup>
+
+## Marketing and authentication examples
+
+Marketing is not the problem: disguising marketing as utility is. Here, each template owns its category.
+
+<AccordionGroup>
+  <Accordion title="year_end_sale · Marketing" defaultOpen>
+    ```text wrap
+    Header:  Campaign image
+    Body:    Hi, {{1}}! Our year-end sale has started: up to 30% off storewide, until 12/31 only. Use the coupon YEAREND at checkout.
+    Footer:  Don't want offers? Reply STOP
+    Buttons: [URL] See offers
+    ```
+
+    **Why it works:**
+
+    - It takes the marketing category from the start.
+    - Clear offer, with a deadline and usage rule.
+    - The header image draws attention without adding text.
+    - The footer gives an easy way out, which reduces blocks and reports.
+  </Accordion>
+
+  <Accordion title="abandoned_cart · Marketing">
+    ```text wrap
+    Body:    Hi, {{1}}! You left {{2}} in your cart. We are holding it for another 24 hours in case you want to complete your purchase.
+    Footer:  Example Store
+    Buttons: [URL] Complete purchase
+    ```
+
+    **Watch the category:**
+
+    - It looks like utility because it is personalized, but Meta classifies abandoned cart as marketing (retargeting).
+    - Sent as utility, it would be recategorized or rejected.
+  </Accordion>
+
+  <Accordion title="verification_code · Authentication">
+    ```text wrap
+    Body: {{1}} is your verification code. For your security, do not share this code.
+    ```
+
+    Illustrative text: the content is Meta's standard template.
+
+    **Why it works:**
+
+    - The text comes ready from Meta. Your company only turns on options such as the security notice and the code expiration. That is why the code can open the message here.
+    - No links, media, or emojis.
+    - Code of up to 15 characters.
+  </Accordion>
+</AccordionGroup>
+
+## Before and after
+
+Four frequent mistakes and how to rewrite each one to be approved in the right category.
+
+<Tabs>
+  <Tab title="Too generic">
+    **Avoid:**
+
+    ```text wrap
+    Hi! We have news for you.
+    ```
+
+    **Use:**
+
+    ```text wrap
+    Hi, {{1}}! The new Example Store summer collection is here, with pieces from $ 79. Want to see the highlights?
+    ```
+
+    State the subject in the first sentence: a vague message is treated as marketing.
+  </Tab>
+  <Tab title="Hidden offer">
+    **Avoid:**
+
+    ```text wrap
+    Your order {{1}} was delivered! Enjoy 15% off your next purchase with the coupon BACK15.
+    ```
+
+    **Use:**
+
+    ```text wrap
+    Your order {{1}} was delivered! If anything is not right, just reply to this message and we will fix it.
+    ```
+
+    The coupon makes it all marketing. Send the offer in a separate marketing template.
+  </Tab>
+  <Tab title="Threatening collection">
+    **Avoid:**
+
+    ```text wrap
+    {{1}}, final notice: pay today or your name will be reported to credit bureaus and we will take legal action.
+    ```
+
+    **Use:**
+
+    ```text wrap
+    Hi, {{1}}. There is an open invoice of $ {{2}}, due on {{3}}. To settle it, use the button below or contact our billing team.
+    ```
+
+    Threats and a variable at the start get rejected. State the amount, due date, and how to pay.
+  </Tab>
+  <Tab title="Survey with no reference">
+    **Avoid as utility:**
+
+    ```text wrap
+    On a scale of 0 to 10, how likely are you to recommend our company to a friend?
+    ```
+
+    **Use:**
+
+    ```text wrap
+    Hi, {{1}}! Your service request #{{2}} is complete. How would you rate the help you received?
+    Buttons: [Quick Reply] Great · [Quick Reply] Okay · [Quick Reply] Poor
+    ```
+
+    To be utility, a survey must cite a specific order or service request.
+  </Tab>
+</Tabs>
+
+## Quality, pauses, and pricing
+
+Approval is only the beginning. After sending, Meta tracks how customers react to each template, and that affects delivery and cost.
+
+### Quality rating
+
+Each template gets a rating calculated from blocks, reports, and customer engagement. It starts as pending and changes with use. Track the rating in Meta's WhatsApp Manager.
+
+| Rating | Effect |
+| --- | --- |
+| **High** | Normal sending. |
+| **Medium** | Review the text and the contact list. |
+| **Low** | The template is paused. |
+
+| Time at low rating | What happens |
+| --- | --- |
+| **1st time** | 3-hour pause. |
+| **2nd time** | 6-hour pause. |
+| **3rd time** | The template is disabled. |
+
+During a pause, sends of the template are refused and not charged. Repeated pauses can end up affecting the number.
+
+### Marketing limit per person
+
+WhatsApp may limit how many marketing messages a person receives, especially people who tend not to read them. In those cases, the send fails with error `131049`. Wait at least 24 hours before trying that contact again: retrying sooner can block new attempts for up to a day.
+
+### Pricing
+
+Meta charges for sends directly on your Meta account. BluBash does not set these prices.
+
+| Item | Rule |
+| --- | --- |
+| **Per message** | Since July 2025, Meta charges for each delivered message. The price depends on the category and the country of the receiving number. |
+| **Per category** | Marketing usually has the highest rate. Utility and authentication get cheaper with monthly volume. A recategorized utility template is charged as marketing. |
+| **Utility inside the window** | Since October 1, 2026, utility templates sent inside the 24-hour window are also charged. |
+| **Free-form replies** | Free-form messages inside the 24-hour window include 1,000 free messages per month on each number. From the 1,001st on, they are charged. |
+| **Ads** | When the customer arrives through a click-to-WhatsApp ad and your company replies, a free window of up to 7 days opens. |
+
+## Checklist before submitting
+
+Go through this list before sending any template for approval.
+
+### Content
+
+- [ ] The subject of the message is clear in the first sentence.
+- [ ] The category matches the text: any offer is marketing.
+- [ ] It does not ask for a full card, account, or ID number.
+- [ ] The tone is respectful, with no threats or pressure.
+- [ ] The company identifies itself in the text or footer.
+- [ ] Marketing offers an easy way to opt out.
+
+### Format
+
+- [ ] Name with only lowercase letters, numbers, and underscores.
+- [ ] Correct language selected and all text in that language.
+- [ ] Variables in sequence, in the middle of the text, and never back to back.
+- [ ] A realistic example filled in for each variable.
+- [ ] Limits respected: header 60, body 1,024, footer 60, and buttons 25 characters.
+- [ ] The text does not repeat another template in the account.
+- [ ] Authentication uses Meta's template, with no links, media, or emojis.
+
+### Sending
+
+- [ ] Every contact opted in, with date and source recorded.
+- [ ] The list includes only people who expect that message.
+- [ ] The quality rating will be tracked in the first days.
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Create a template" icon="file-text" href="/templates/create-template">
+    Build the template and submit it for Meta approval.
+  </Card>
+
+  <Card title="Use variables" icon="braces" href="/templates/use-variables">
+    Personalize the template with contact data.
+  </Card>
+
+  <Card title="Create a campaign" icon="megaphone" href="/campaigns/create-campaign">
+    Send the template to a list of contacts.
+  </Card>
+
+  <Card title="Edit and delete" icon="pencil" href="/templates/edit-delete">
+    Fix a rejected template or adjust an existing one.
+  </Card>
+</CardGroup>
