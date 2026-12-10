@@ -1,6 +1,6 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "almond",
+  "theme": "mint",
   "name": "BluBash Docs",
   "description": "Documentação da BluBash, o CRM conversacional com agentes de IA que atendem, qualificam e vendem no WhatsApp, Instagram e Webchat, junto com a sua equipe.",
   "colors": {
