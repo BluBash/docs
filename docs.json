@@ -208,7 +208,12 @@
         ],
         "default": true,
         "navbar": {
-          "links": [],
+          "links": [
+            {
+              "href": "https://wa.me/5517997332626",
+              "label": "Suporte"
+            }
+          ],
           "primary": {
             "type": "button",
             "label": "Acessar o app",
@@ -378,7 +383,20 @@
               }
             ]
           }
-        ]
+        ],
+        "navbar": {
+          "links": [
+            {
+              "href": "https://wa.me/5517997332626",
+              "label": "Support"
+            }
+          ],
+          "primary": {
+            "type": "button",
+            "label": "Go to app",
+            "href": "https://app.blubash.io"
+          }
+        }
       }
     ]
   },
