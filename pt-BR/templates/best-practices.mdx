@@ -1,0 +1,395 @@
+---
+title: "Guia de boas práticas para templates do WhatsApp"
+sidebarTitle: "Boas práticas da Meta"
+description: "Regras da Meta para aprovar templates do WhatsApp Business API: categorias, limites de cada parte, variáveis, motivos de reprovação, exemplos prontos, qualidade, custos e checklist."
+keywords: ["template", "whatsapp", "aprovação", "meta", "reprovado", "categoria", "variáveis", "boas práticas", "checklist"]
+---
+
+Este guia reúne as diretrizes oficiais da Meta para templates do **WhatsApp Business API**: as regras de aprovação, os limites de cada parte do template e exemplos prontos para adaptar. Use antes de [criar um template](/pt-BR/templates/create-template) e compartilhe com quem escreve as mensagens da sua empresa.
+
+<Info>
+  Fonte: documentação oficial da Meta para a WhatsApp Business Platform, consultada em dezembro de 2026. Regras e preços mudam com frequência. Em caso de divergência, vale o que está na documentação da Meta.
+</Info>
+
+## Como os templates funcionam
+
+No WhatsApp Business API, é o cliente quem abre a porta para a conversa livre. Cada nova mensagem do cliente reinicia uma janela de 24 horas.
+
+| Situação | O que você pode enviar |
+| --- | --- |
+| **Dentro da janela**: o cliente escreveu nas últimas 24 horas | Mensagens livres (texto, imagem, áudio, botões), enviadas pela equipe ou pelo agente de IA, sem aprovação prévia. |
+| **Fora da janela**: passaram mais de 24 horas, ou a empresa inicia o contato | Apenas um **template**: uma mensagem escrita antes e aprovada pela Meta. |
+
+### Três regras antes de criar qualquer template
+
+<Steps>
+  <Step title="O contato precisa ter dado opt-in">
+    A Meta exige que a pessoa tenha aceitado receber mensagens da sua empresa no WhatsApp, deixando claro que concorda com essa comunicação. Vale site, formulário, telefone ou o próprio WhatsApp. Guarde a data e a origem de cada opt-in.
+  </Step>
+  <Step title="Todo template passa por aprovação">
+    A Meta analisa cada template antes do primeiro envio e responde em até 24 horas. Se ele for reprovado, você pode corrigir e enviar de novo ou pedir uma nova análise.
+  </Step>
+  <Step title="Nome e idioma fazem parte do template">
+    O nome aceita apenas letras minúsculas, números e underline, por exemplo `confirmacao_pedido`. A BluBash faz essa conversão automaticamente. O idioma é definido na criação e a Meta não traduz nada: um template em **Português (Brasil)** deve estar inteiro em português, inclusive os exemplos.
+  </Step>
+</Steps>
+
+<Tip>
+  Comece pelos templates que o cliente espera receber: confirmação de pedido, lembrete de horário, aviso de vencimento. Mensagens esperadas geram menos bloqueios e mantêm a qualidade do seu número em alta.
+</Tip>
+
+## Categorias de template
+
+O WhatsApp tem três categorias oficiais, que definem as regras de aprovação e o preço de cada mensagem. Na BluBash você vê cinco opções, e cada uma é enviada à Meta como uma destas três. A palavra final é sempre da Meta.
+
+| Categoria da Meta | Para que serve | Exemplos | Na BluBash |
+| --- | --- | --- | --- |
+| **Marketing** | Divulgar, vender, reativar e fidelizar. Continua sendo marketing mesmo se o cliente pediu. | Promoções e cupons, lançamentos e eventos, carrinho abandonado, aniversários e datas, apresentar o agente de IA. | **Marketing** e **Vendas** |
+| **Utilitário** | Dar sequência a algo que o cliente fez ou pediu, sem tom promocional. | Status de pedido, lembrete de horário, aviso de vencimento, alerta de fraude, pesquisa sobre um atendimento. | **Utilitário** e **Atendimento ao Cliente** |
+| **Autenticação** | Confirmar a identidade do cliente com um código de uso único. | Código de login, recuperação de acesso. Usa o modelo pronto da Meta, sem links, mídia ou emojis. | **Autenticação** |
+
+### Regras de ouro da categorização
+
+| Regra | O que significa |
+| --- | --- |
+| **Misturou, virou marketing** | Uma atualização de pedido com cupom ou oferta é marketing, mesmo que o resto do texto seja utilitário. |
+| **Atendimento ao Cliente pede contexto** | Na BluBash, essa opção vira Utilitário. A mensagem deve retomar uma conversa que o cliente começou e citar o contexto, como o protocolo. |
+| **A Meta revisa o tempo todo** | Templates aprovados podem ser recategorizados automaticamente e passar a ser cobrados como marketing. |
+| **Forçar a categoria tem punição** | Quem usa utilitário para marketing recebe advertência e pode ficar 7 dias sem enviar utilitário (30 dias se reincidir). |
+
+## Anatomia de um template
+
+Um template tem até quatro partes. Só o corpo é obrigatório. Cabeçalho, rodapé e botões são opcionais e ajudam o cliente a entender e agir.
+
+| Parte | Obrigatória | O que é | Limite |
+| --- | --- | --- | --- |
+| **Cabeçalho** | Não | Título curto ou mídia: imagem, vídeo ou documento. | Texto: até 60 caracteres e 1 variável |
+| **Corpo** | Sim | A mensagem principal, com variáveis para personalizar cada envio. | Até 1.024 caracteres |
+| **Rodapé** | Não | Texto simples, bom para assinatura ou instrução de descadastro. | Até 60 caracteres |
+| **Botões** | Não | Levam o cliente à próxima ação com um toque. | Até 10 por template |
+
+**Exemplo:**
+
+```text Pedido a caminho wrap
+Cabeçalho: Pedido a caminho
+Corpo:     Olá, Mariana! Seu pedido nº 48213 saiu para entrega hoje e deve chegar até as 18h.
+Rodapé:    Loja Exemplo · Responda SAIR para não receber avisos
+Botões:    [Rastrear pedido] [Ligar para a loja]
+```
+
+### Botões: o que cabe em cada tipo
+
+| Tipo na BluBash | Quantos | Texto do botão | Observação |
+| --- | --- | --- | --- |
+| **Resposta Rápida** | Até 10 | 25 caracteres | Ex.: Confirmar, Remarcar, Falar com atendente. A resposta do cliente reabre a janela de 24 horas. |
+| **URL** | Até 2 | 25 caracteres | Abre um link. |
+| **Telefone** | 1 | 25 caracteres | Número de telefone com até 20 caracteres. |
+
+- Com mais de três botões, o WhatsApp mostra dois e esconde os demais em **Ver todas as opções**.
+- Templates com quatro ou mais botões, ou que misturam resposta rápida com outro tipo, não aparecem no WhatsApp para computador.
+- Agrupe os botões do mesmo tipo. Veja [Criar um template →](/pt-BR/templates/create-template#botões).
+
+## Regras para variáveis
+
+Variáveis são os campos que mudam a cada envio, como nome, número do pedido ou data. Erros nelas estão entre os motivos mais comuns de reprovação.
+
+| Momento | Texto |
+| --- | --- |
+| **Na criação** | `Olá, {{1}}! Seu pedido {{2}} foi enviado.` com os exemplos `{{1}}` = Mariana e `{{2}}` = 48213 |
+| **No envio** | `Olá, Mariana! Seu pedido 48213 foi enviado.` |
+
+| Regra | Evite | Use |
+| --- | --- | --- |
+| **1. Formato exato: duas chaves**, sem espaços | `{1}` · `{{ 1 }}` · `[1]` | `{{1}}` |
+| **2. Em sequência, sem pular** | `{{1}} {{2}} {{4}}` | `{{1}} {{2}} {{3}}` |
+| **3. Nunca no início ou no fim do texto** | `{{1}}, seu pedido saiu.` | `Olá, {{1}}! Seu pedido saiu.` |
+| **4. Sem caracteres especiais** dentro das chaves | `{{#1}}` · `{{$valor}}` | `R$ {{1}}` |
+| **5. Mais texto do que variável**, e nunca variáveis coladas | `Oi {{1}} {{2}} {{3}} ok` | `Oi, {{1}}! O pedido {{2}} chega em {{3}}.` |
+| **6. Exemplo realista para cada variável** | Campo de exemplo vazio | `{{1}}` = Mariana |
+
+<Note>
+  O dado que entra na variável também tem regras: sem quebras de linha, sem tabulação e sem mais de quatro espaços seguidos. Em templates de autenticação, o código tem no máximo 15 caracteres.
+</Note>
+
+Na BluBash, o botão **Adicionar Variável** já insere a próxima variável na sequência. Veja [Usar variáveis →](/pt-BR/templates/use-variables).
+
+## Por que templates são reprovados
+
+Os motivos de reprovação mais comuns, segundo a Meta, e como evitar cada um.
+
+| Motivo | O que a Meta considera | Como evitar |
+| --- | --- | --- |
+| **Variáveis mal formatadas** | Chaves erradas, números fora de sequência, variável no início ou no fim, caracteres como `#`, `$` ou `%`. | Siga as seis [regras para variáveis](#regras-para-variáveis) e confira a **Visualização** antes de enviar. |
+| **Categoria incorreta** | A Meta discorda da categoria escolhida e reprova com o motivo `INCORRECT_CATEGORY`. | Se houver qualquer oferta, desconto ou incentivo, escolha marketing. |
+| **Pedido de dados sensíveis** | Pedir número completo de cartão, de conta bancária ou de documento de identidade, como o CPF. | Peça só uma parte do dado, como os últimos dígitos. |
+| **Tom ameaçador** | Ameaçar o cliente com processo judicial ou com exposição pública. | Em cobranças, informe valor, vencimento e como pagar, com tom respeitoso. |
+| **Spam ou golpe** | Conteúdo com cara de fraude ou de envio em massa sem relevância. | Identifique a empresa, seja específico e evite urgência exagerada. |
+| **Texto duplicado** | Corpo e rodapé iguais aos de um template que já existe na conta. | Reaproveite o template existente ou ajuste o texto. |
+| **Venda fora das regras** | Produtos, preços e taxas precisam seguir a Política de Comércio do WhatsApp. | Confira a política antes de anunciar produtos ou serviços regulados. |
+
+### Se o template for reprovado
+
+<Steps>
+  <Step title="Leia o motivo">
+    Na BluBash, passe o mouse sobre o status **Rejeitado** para ver o **Motivo**. A Meta também informa o motivo por e-mail e no Gerenciador do WhatsApp.
+  </Step>
+  <Step title="Corrija ou recorra">
+    [Edite o template](/pt-BR/templates/edit-delete) ou crie um novo com o texto ajustado. Se discordar da decisão, peça uma nova análise à Meta, com os exemplos preenchidos.
+  </Step>
+  <Step title="Aguarde até 24 horas">
+    A nova decisão sai em até 24 horas, tanto na reedição quanto no recurso. Clique em **Atualizar** na lista de templates para ver o novo status.
+  </Step>
+</Steps>
+
+## Exemplos de utilitário
+
+Modelos prontos para adaptar. As variáveis são trocadas pelos dados de cada contato no envio.
+
+<AccordionGroup>
+  <Accordion title="confirmacao_pedido · Utilitário" defaultOpen>
+    ```text wrap
+    Cabeçalho: Pedido confirmado
+    Corpo:     Olá, {{1}}! Recebemos o seu pedido nº {{2}}, no valor de R$ {{3}}. Avisaremos por aqui assim que ele sair para entrega.
+    Rodapé:    Loja Exemplo
+    Botões:    [URL] Acompanhar pedido
+    ```
+
+    **Por que funciona:**
+
+    - Responde a uma ação do cliente: a compra.
+    - Não traz oferta, cupom nem incentivo.
+    - Cada variável está cercada de texto fixo que explica o que ela é.
+    - O botão de link leva direto ao rastreio.
+  </Accordion>
+
+  <Accordion title="lembrete_consulta · Utilitário">
+    ```text wrap
+    Corpo:  Olá, {{1}}! Passando para lembrar da sua consulta marcada para {{2}}, às {{3}}. Você confirma a sua presença?
+    Rodapé: Clínica Exemplo
+    Botões: [Resposta Rápida] Confirmar · [Resposta Rápida] Preciso remarcar
+    ```
+
+    **Por que funciona:**
+
+    - Lembra algo que o próprio cliente agendou.
+    - Termina com texto fixo, nunca com variável.
+    - Os botões de resposta rápida facilitam a resposta e podem dar sequência no agente de IA.
+  </Accordion>
+
+  <Accordion title="aviso_vencimento · Utilitário">
+    ```text wrap
+    Corpo:  Olá, {{1}}. A fatura de {{2}} do seu plano, no valor de R$ {{3}}, vence em {{4}}. Se você já pagou, pode desconsiderar esta mensagem.
+    Botões: [URL] Ver segunda via
+    ```
+
+    **Por que funciona:**
+
+    - Lembrete de pagamento é um alerta de conta, por isso é utilitário.
+    - Tom neutro, sem ameaça nem pressão.
+    - Não oferece desconto, upgrade ou renovação, que transformariam a mensagem em marketing.
+  </Accordion>
+</AccordionGroup>
+
+## Exemplos de marketing e autenticação
+
+Marketing não é problema: o problema é disfarçar marketing de utilitário. Aqui, cada template assume a sua categoria.
+
+<AccordionGroup>
+  <Accordion title="promocao_fim_de_ano · Marketing" defaultOpen>
+    ```text wrap
+    Cabeçalho: Imagem da campanha
+    Corpo:     Oi, {{1}}! Nossa campanha de fim de ano começou: até 30% off em toda a loja, só até 31/12. Use o cupom FIMDEANO ao finalizar a compra.
+    Rodapé:    Não quer receber ofertas? Responda PARAR
+    Botões:    [URL] Ver ofertas
+    ```
+
+    **Por que funciona:**
+
+    - Assume a categoria marketing desde a criação.
+    - Oferta clara, com prazo e regra de uso.
+    - A imagem no cabeçalho chama atenção sem pesar no texto.
+    - O rodapé dá uma saída fácil, o que reduz bloqueios e denúncias.
+  </Accordion>
+
+  <Accordion title="carrinho_abandonado · Marketing">
+    ```text wrap
+    Corpo:  Olá, {{1}}! Você deixou {{2}} no seu carrinho. Guardamos ele por mais 24 horas, caso queira finalizar a compra.
+    Rodapé: Loja Exemplo
+    Botões: [URL] Finalizar compra
+    ```
+
+    **Atenção à categoria:**
+
+    - Parece utilitário por ser personalizado, mas a Meta classifica carrinho abandonado como marketing (retargeting).
+    - Enviado como utilitário, seria recategorizado ou reprovado.
+  </Accordion>
+
+  <Accordion title="codigo_verificacao · Autenticação">
+    ```text wrap
+    Corpo: {{1}} é o seu código de verificação. Por segurança, não compartilhe este código.
+    ```
+
+    Texto ilustrativo: o conteúdo é o modelo padrão da Meta.
+
+    **Por que funciona:**
+
+    - O texto vem pronto da Meta. A empresa só liga opções como o aviso de segurança e a validade do código. Por isso, aqui o código pode abrir a mensagem.
+    - Sem links, mídia ou emojis.
+    - Código de até 15 caracteres.
+  </Accordion>
+</AccordionGroup>
+
+## Antes e depois
+
+Quatro erros frequentes e como reescrever cada um para ser aprovado na categoria certa.
+
+<Tabs>
+  <Tab title="Genérico demais">
+    **Evite:**
+
+    ```text wrap
+    Olá! Temos novidades para você.
+    ```
+
+    **Use:**
+
+    ```text wrap
+    Olá, {{1}}! Chegou a nova coleção de verão da Loja Exemplo, com peças a partir de R$ 79. Quer ver os destaques?
+    ```
+
+    Diga o assunto na primeira frase: mensagem vaga é tratada como marketing.
+  </Tab>
+  <Tab title="Oferta escondida">
+    **Evite:**
+
+    ```text wrap
+    Seu pedido {{1}} foi entregue! Aproveite 15% de desconto na próxima compra com o cupom VOLTA15.
+    ```
+
+    **Use:**
+
+    ```text wrap
+    Seu pedido {{1}} foi entregue! Se algo não estiver certo, é só responder esta mensagem que a gente resolve.
+    ```
+
+    O cupom torna tudo marketing. Envie a oferta em um template de marketing separado.
+  </Tab>
+  <Tab title="Cobrança com ameaça">
+    **Evite:**
+
+    ```text wrap
+    {{1}}, último aviso: pague hoje ou seu nome será negativado e tomaremos medidas judiciais.
+    ```
+
+    **Use:**
+
+    ```text wrap
+    Olá, {{1}}. Consta em aberto uma fatura de R$ {{2}}, vencida em {{3}}. Para regularizar, use o botão abaixo ou fale com o nosso financeiro.
+    ```
+
+    Ameaça e variável no início reprovam. Informe valor, vencimento e como pagar.
+  </Tab>
+  <Tab title="Pesquisa sem referência">
+    **Evite como utilitário:**
+
+    ```text wrap
+    De 0 a 10, quanto você recomendaria a nossa empresa para um amigo?
+    ```
+
+    **Use:**
+
+    ```text wrap
+    Olá, {{1}}! O seu atendimento nº {{2}} foi concluído. Como você avalia a ajuda que recebeu?
+    Botões: [Resposta Rápida] Ótimo · [Resposta Rápida] Regular · [Resposta Rápida] Ruim
+    ```
+
+    Para ser utilitário, a pesquisa precisa citar um pedido ou atendimento específico.
+  </Tab>
+</Tabs>
+
+## Qualidade, pausas e custos
+
+Ser aprovado é só o começo. Depois do envio, a Meta acompanha como os clientes reagem a cada template, e isso afeta a entrega e o custo.
+
+### Nota de qualidade
+
+Cada template ganha uma nota calculada a partir de bloqueios, denúncias e engajamento dos clientes. Ela começa como pendente e muda conforme o uso. Acompanhe a nota no Gerenciador do WhatsApp da Meta.
+
+| Nota | Efeito |
+| --- | --- |
+| **Alta** | Envio normal. |
+| **Média** | Revise o texto e a lista de contatos. |
+| **Baixa** | O template é pausado. |
+
+| Vez em nota baixa | O que acontece |
+| --- | --- |
+| **1ª vez** | Pausa de 3 horas. |
+| **2ª vez** | Pausa de 6 horas. |
+| **3ª vez** | O template é desativado. |
+
+Durante a pausa, os envios do template são recusados e não são cobrados. Pausas repetidas podem acabar afetando o número.
+
+### Limite de marketing por pessoa
+
+O WhatsApp pode limitar quantas mensagens de marketing uma pessoa recebe, principalmente quem costuma não lê-las. Nesses casos, o envio falha com o erro `131049`. Espere pelo menos 24 horas antes de tentar de novo para esse contato: insistir antes disso pode bloquear novas tentativas por até um dia.
+
+### Quanto custa
+
+A Meta cobra os envios diretamente na sua conta Meta. A BluBash não define esses valores.
+
+| Item | Regra |
+| --- | --- |
+| **Por mensagem** | Desde julho de 2025, a Meta cobra cada mensagem entregue. O valor depende da categoria e do país do número que recebe. |
+| **Por categoria** | Marketing costuma ter a tarifa mais alta. Utilitário e autenticação ficam mais baratos conforme o volume do mês. Um utilitário recategorizado passa a custar como marketing. |
+| **Utilitário na janela** | Desde 1º de outubro de 2026, templates utilitários enviados dentro da janela de 24 horas também são cobrados. |
+| **Respostas livres** | Mensagens livres dentro da janela de 24 horas têm 1.000 mensagens grátis por mês em cada número. A partir da 1.001ª, são cobradas. |
+| **Anúncios** | Quando o cliente chega por um anúncio de clique para o WhatsApp e a empresa responde, abre-se uma janela de até 7 dias sem cobrança. |
+
+## Checklist antes de enviar
+
+Passe por esta lista antes de mandar qualquer template para aprovação.
+
+### Conteúdo
+
+- [ ] O assunto da mensagem fica claro na primeira frase.
+- [ ] A categoria combina com o texto: qualquer oferta é marketing.
+- [ ] Não pede número completo de cartão, conta ou documento.
+- [ ] O tom é respeitoso, sem ameaças nem pressão.
+- [ ] A empresa se identifica no texto ou no rodapé.
+- [ ] Marketing oferece um jeito fácil de parar de receber.
+
+### Formato
+
+- [ ] Nome só com minúsculas, números e underline.
+- [ ] Idioma **Português (Brasil)** selecionado e texto todo em português.
+- [ ] Variáveis em sequência, no meio do texto e nunca coladas.
+- [ ] Exemplo realista preenchido para cada variável.
+- [ ] Limites respeitados: cabeçalho 60, corpo 1.024, rodapé 60 e botões 25 caracteres.
+- [ ] O texto não repete outro template que já existe na conta.
+- [ ] Autenticação usa o modelo da Meta, sem links, mídia ou emojis.
+
+### Envio
+
+- [ ] Todos os contatos deram opt-in, com data e origem registradas.
+- [ ] A lista inclui só quem espera receber aquela mensagem.
+- [ ] A nota de qualidade será acompanhada nos primeiros dias.
+
+## Próximos passos
+
+<CardGroup cols={2}>
+  <Card title="Criar um template" icon="file-text" href="/pt-BR/templates/create-template">
+    Monte o template e envie para aprovação da Meta.
+  </Card>
+
+  <Card title="Usar variáveis" icon="braces" href="/pt-BR/templates/use-variables">
+    Personalize o template com dados do contato.
+  </Card>
+
+  <Card title="Criar campanha" icon="megaphone" href="/pt-BR/campaigns/create-campaign">
+    Envie o template para uma lista de contatos.
+  </Card>
+
+  <Card title="Editar e excluir" icon="pencil" href="/pt-BR/templates/edit-delete">
+    Corrija um template reprovado ou ajuste um existente.
+  </Card>
+</CardGroup>

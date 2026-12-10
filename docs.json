@@ -160,6 +160,7 @@
                 "icon": "file-text",
                 "pages": [
                   "pt-BR/templates/what-are-templates-quick-replies",
+                  "pt-BR/templates/best-practices",
                   "pt-BR/templates/create-template",
                   "pt-BR/templates/create-quick-reply",
                   "pt-BR/templates/use-variables",
@@ -332,6 +333,7 @@
                 "icon": "file-text",
                 "pages": [
                   "templates/what-are-templates-quick-replies",
+                  "templates/best-practices",
                   "templates/create-template",
                   "templates/create-quick-reply",
                   "templates/use-variables",
